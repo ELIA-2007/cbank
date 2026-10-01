@@ -7,10 +7,13 @@ money handleArgs(int* argc, char* argv[])
   static struct option long_options[]
   {
     {"help", no_argument, NULL, 'h'},
+    {"list", no_argument, NULL, 'l'},
     {"balance", optional_argument, NULL, 'b'},
-    {"history", optional_argument, NULL, 'y'},
+    {"history", optional_argument, NULL, 'H'},
     {"spent", required_argument, NULL, 's'},
     {"earnt", required_argument, NULL, 'e'},
+    {"add", required_argument, NULL, 'a'},
+    {"remove", required_argument, NULL, 'r'},
     {NULL, 0, NULL, 0}
   };
   
@@ -20,9 +23,11 @@ money handleArgs(int* argc, char* argv[])
     {
       case 'h':
       
+      case 'l':
+      
       case 'b':
 
-      case 'y':
+      case 'H':
 
       case 's':
 
