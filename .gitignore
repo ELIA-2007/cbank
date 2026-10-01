@@ -1,0 +1,24 @@
+# Compiled binaries and object files
+*.o
+*.obj
+*.so
+*.dylib
+*.a
+
+# Common executable name / build directory
+a.out
+bin/
+build/
+
+# Neovim / Vim temporary files
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Language server & formatting cache
+.clangd/
+.cache/
+
+# OS-generated files
+.DS_Store
