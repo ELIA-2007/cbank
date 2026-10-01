@@ -1,9 +1,10 @@
 #include <input.h>
-#include <actions.h>
+#include <functions.h>
 
-money handleArgs(int* argc, char* argv[])
+void handleArgs(int* argc, char* argv[])
 {
   int opt;
+  int option_index = 0;
 
   static struct option long_options[] =
   {
@@ -12,19 +13,20 @@ money handleArgs(int* argc, char* argv[])
     {"balance", optional_argument, NULL, 'b'},
     {"history", optional_argument, NULL, 'H'},
     {"spent", required_argument, NULL, 's'},
-    {"earnt", required_argument, NULL, 'e'},
+    {"earned", required_argument, NULL, 'e'},
     {"add", required_argument, NULL, 'a'},
     {"remove", required_argument, NULL, 'r'},
     {NULL, 0, NULL, 0}
   };
   
-  while ((opt = getopt_long(*argc, argv, "hb::y::s:e:", long_options, NULL)) != -1)
+  while ((opt = getopt_long(*argc, argv, "hlb::H::s:e:a:r:", long_options, &option_index)) != -1)
   {
     switch (opt)
     {
       case 'h':
         help();
         break;
+
       case 'l':
       
       case 'b':
@@ -35,8 +37,20 @@ money handleArgs(int* argc, char* argv[])
 
       case 'e':
 
+      case 'a':
+
+      case 'r':
+
+      
+      default:
+        
     }
 
   }
-  return NOTHING;
+  
+  if (optind < *argc)
+  {
+    handleError(UNKNOWN_ARGS);
+  }
+
 }
