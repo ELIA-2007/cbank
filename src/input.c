@@ -1,4 +1,5 @@
 #include <input.h>
+#include <actions.h>
 
 money handleArgs(int* argc, char* argv[])
 {
@@ -17,12 +18,13 @@ money handleArgs(int* argc, char* argv[])
     {NULL, 0, NULL, 0}
   };
   
-  while ((opt = getopt_long(*argc, argv, "hb::y::s:e:", long_options, NULL)))
+  while ((opt = getopt_long(*argc, argv, "hb::y::s:e:", long_options, NULL)) != -1)
   {
     switch (opt)
     {
       case 'h':
-      
+        help();
+        break;
       case 'l':
       
       case 'b':
