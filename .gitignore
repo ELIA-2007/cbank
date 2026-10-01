@@ -7,6 +7,7 @@
 
 # Common executable name / build directory
 a.out
+cbank
 bin/
 build/
 
