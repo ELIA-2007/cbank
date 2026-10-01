@@ -1,4 +1,4 @@
-#include <stdio>
+#include <stdio.h>
 
 void help();
 void error(int error);

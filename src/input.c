@@ -1,10 +1,10 @@
-#include <include/input.h>
+#include <input.h>
 
 money handleArgs(int* argc, char* argv[])
 {
   int opt;
 
-  static struct option long_options[]
+  static struct option long_options[] =
   {
     {"help", no_argument, NULL, 'h'},
     {"list", no_argument, NULL, 'l'},
@@ -17,7 +17,7 @@ money handleArgs(int* argc, char* argv[])
     {NULL, 0, NULL, 0}
   };
   
-  while ((opt = getopt_long(argc, argv, "hb::y::s:e:")))
+  while ((opt = getopt_long(*argc, argv, "hb::y::s:e:", long_options, NULL)))
   {
     switch (opt)
     {
@@ -36,5 +36,5 @@ money handleArgs(int* argc, char* argv[])
     }
 
   }
-
+  return NOTHING;
 }
