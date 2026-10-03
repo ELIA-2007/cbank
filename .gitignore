@@ -4,6 +4,7 @@
 *.so
 *.dylib
 *.a
+*.bin
 
 # Common executable name / build directory
 a.out
