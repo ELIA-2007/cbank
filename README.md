@@ -1,8 +1,8 @@
 # 💰 cbank
 
-**Gestore di portafogli personali da riga di comando, scritto in C.**
+**A command-line personal wallet manager, written in C.**
 
-`cbank` ti permette di tenere traccia dei tuoi soldi direttamente dal terminale: crea più "portafogli" (conto corrente, contanti, risparmi…), registra entrate e spese, sposta denaro da uno all'altro e controlla il saldo totale con un solo comando.
+`cbank` lets you keep track of your money straight from the terminal: create multiple "wallets" (bank account, cash, savings…), record income and expenses, move money between wallets, and check your total balance with a single command.
 
 ![C11](https://img.shields.io/badge/C-C11-blue?logo=c)
 ![Build](https://img.shields.io/badge/build-make-brightgreen)
@@ -10,22 +10,22 @@
 
 ---
 
-## ✨ Funzionalità
+## ✨ Features
 
-- 📂 Creazione e cancellazione di più portafogli, ognuno con un saldo iniziale
-- ➕ Registrazione di **entrate** e ➖ **spese**
-- 🔁 **Trasferimenti** tra portafogli, con controllo dei fondi disponibili
-- 📊 Visualizzazione del saldo di un singolo portafoglio o del **totale** di tutti
-- 💾 Persistenza automatica su file binario (`data.bin`), creato al primo avvio
-- ⚡ Nessuna dipendenza esterna: solo la libreria standard C e `getopt`
+- 📂 Create and delete multiple wallets, each with a starting balance
+- ➕ Record **income** and ➖ **expenses**
+- 🔁 **Transfer** money between wallets, with a check for sufficient funds
+- 📊 View the balance of a single wallet or the **total** across all of them
+- 💾 Automatic persistence to a binary file (`data.bin`), created on first run
+- ⚡ No external dependencies: just the C standard library and `getopt`
 
-## 📦 Requisiti
+## 📦 Requirements
 
-- Un compilatore C compatibile con **C11** (`gcc` di default)
+- A **C11**-compatible C compiler (`gcc` by default)
 - `make`
-- Un sistema POSIX con `getopt_long` (Linux, macOS, WSL)
+- A POSIX system with `getopt_long` (Linux, macOS, WSL)
 
-## 🔧 Installazione
+## 🔧 Installation
 
 ```bash
 git clone https://github.com/ELIA-2007/cbank.git
@@ -33,103 +33,103 @@ cd cbank
 make
 ```
 
-Al termine troverai l'eseguibile `./cbank` nella cartella del progetto.
+When the build finishes, you'll find the `./cbank` executable in the project folder.
 
-| Comando      | Descrizione                                        |
-| ------------ | -------------------------------------------------- |
-| `make`       | Compila il progetto                                |
-| `make run`   | Compila ed esegue `cbank`                          |
-| `make clean` | Elimina la cartella `build/` e l'eseguibile        |
+| Command      | Description                                  |
+| ------------ | -------------------------------------------- |
+| `make`       | Build the project                            |
+| `make run`   | Build and run `cbank`                        |
+| `make clean` | Remove the `build/` folder and the executable |
 
-## 🚀 Utilizzo
+## 🚀 Usage
 
 ```text
-cbank [OPZIONE]
+cbank [OPTION]
 ```
 
-| Opzione                                   | Descrizione                                                         |
-| ----------------------------------------- | ------------------------------------------------------------------- |
-| `-h`, `--help`                            | Mostra l'aiuto                                                      |
-| `-l`, `--list`                            | Elenca i portafogli                                                 |
-| `-b`, `--balance [portafoglio]`           | Mostra il saldo di un portafoglio (senza argomento: tutti + totale) |
-| `-n`, `--newaccount <nome> [importo]`     | Crea un portafoglio con un saldo iniziale opzionale (default `0`)   |
-| `-d`, `--delete <nome>`                   | Elimina un portafoglio ⚠️ il denaro al suo interno viene perso      |
-| `-e`, `--earned <nome> <importo>`         | Aggiunge denaro a un portafoglio                                    |
-| `-s`, `--spent <nome> <importo>`          | Rimuove denaro da un portafoglio                                    |
-| `-t`, `--transfer <da> <a> <importo>`     | Trasferisce denaro da un portafoglio a un altro                     |
-| `-H`, `--history`                         | Storico transazioni *(non ancora implementato)*                     |
+| Option                                    | Description                                                          |
+| ----------------------------------------- | -------------------------------------------------------------------- |
+| `-h`, `--help`                            | Show help                                                            |
+| `-l`, `--list`                            | List wallets                                                         |
+| `-b`, `--balance [wallet]`                | Show a wallet's balance (no argument: all wallets + total)           |
+| `-n`, `--newaccount <name> [amount]`      | Create a wallet with an optional starting amount (default `0`)       |
+| `-d`, `--delete <name>`                   | Delete a wallet ⚠️ any money inside it is lost                       |
+| `-e`, `--earned <name> <amount>`          | Add money to a wallet                                                |
+| `-s`, `--spent <name> <amount>`           | Remove money from a wallet                                           |
+| `-t`, `--transfer <from> <to> <amount>`   | Transfer money from one wallet to another                            |
+| `-H`, `--history`                         | Transaction history *(not implemented yet)*                          |
 
-### Esempio di sessione
+### Example session
 
 ```console
-$ ./cbank -n Conto 100
+$ ./cbank -n Bank 100
 INITIALIZING DATA...
 DATA INITIALIZED
-$ ./cbank -n Contanti
+$ ./cbank -n Cash
 $ ./cbank -l
-Conto
-Contanti
-$ ./cbank -s Conto 30.5
-$ ./cbank -e Contanti 20
-$ ./cbank -t Conto Contanti 10
+Bank
+Cash
+$ ./cbank -s Bank 30.5
+$ ./cbank -e Cash 20
+$ ./cbank -t Bank Cash 10
 $ ./cbank -b
-Conto: 59.50€
-Contanti: 30.00€
+Bank: 59.50€
+Cash: 30.00€
 TOT: 89.50€
-$ ./cbank -d Contanti
+$ ./cbank -d Cash
 ```
 
-> 💡 **Nota:** l'importo va sempre indicato **dopo** i nomi dei portafogli, e deve essere un numero positivo (usa il punto come separatore decimale, es. `12.50`).
+> 💡 **Note:** the amount must always come **after** the wallet name(s) and must be a positive number (use a dot as the decimal separator, e.g. `12.50`).
 
-## 🗂️ Struttura del progetto
+## 🗂️ Project structure
 
 ```text
 cbank/
 ├── include/
-│   ├── functions.h   # struct Account, codici di errore e prototipi delle operazioni
-│   └── input.h       # gestione degli argomenti da riga di comando
+│   ├── functions.h   # Account struct, error codes and operation prototypes
+│   └── input.h       # command-line argument handling
 ├── src/
-│   ├── main.c        # punto di ingresso
-│   ├── input.c       # parsing degli argomenti con getopt_long
-│   └── functions.c   # logica dei portafogli e lettura/scrittura su file
+│   ├── main.c        # entry point
+│   ├── input.c       # argument parsing with getopt_long
+│   └── functions.c   # wallet logic and file read/write
 ├── Makefile
 └── README.md
 ```
 
-### Come funziona
+### How it works
 
-- **Modello dati:** ogni portafoglio è una `struct Account` con un nome (max 40 caratteri) e un saldo `float`.
-- **Persistenza:** all'avvio `initData()` crea `data.bin` se non esiste. Ogni operazione legge il file, modifica i dati in memoria e li riscrive subito su disco.
-- **Parsing:** `input.c` usa `getopt_long` per supportare sia le opzioni brevi (`-s`) sia quelle lunghe (`--spent`).
-- **Build:** il Makefile genera automaticamente le dipendenze (`-MMD -MP`) e compila con `-Wall -Wextra -std=c11`.
+- **Data model:** each wallet is an `Account` struct with a name (max 40 characters) and a `float` balance.
+- **Persistence:** on startup, `initData()` creates `data.bin` if it doesn't exist. Every operation reads the file, modifies the data in memory, and writes it straight back to disk.
+- **Parsing:** `input.c` uses `getopt_long` to support both short options (`-s`) and long ones (`--spent`).
+- **Build:** the Makefile generates dependency files automatically (`-MMD -MP`) and compiles with `-Wall -Wextra -std=c11`.
 
-## ⚠️ Limitazioni note
+## ⚠️ Known limitations
 
-- Il file `data.bin` viene creato nella **directory da cui lanci il programma**: esegui sempre `cbank` dalla stessa cartella per ritrovare i tuoi dati.
-- Massimo **40 portafogli**, con nomi lunghi al massimo **39 caratteri**.
-- I saldi usano il tipo `float`: per un uso reale con grandi importi sarebbe preferibile lavorare in centesimi con interi.
-- Non c'è ancora un controllo sui nomi duplicati.
-- Il file dati è binario e non portabile tra architetture diverse.
+- `data.bin` is created in the **directory you run the program from**: always run `cbank` from the same folder to find your data again.
+- Maximum of **40 wallets**, with names up to **39 characters** long.
+- Balances use the `float` type: for real-world use with large amounts, working in cents with integers would be preferable.
+- There is no check for duplicate wallet names yet.
+- The data file is binary and not portable across different architectures.
 
 ## 🛣️ Roadmap
 
-- [ ] Storico delle transazioni (`--history`)
-- [ ] Controllo dei nomi duplicati e del limite massimo di portafogli
-- [ ] Importi in centesimi (interi) al posto di `float`
-- [ ] Percorso configurabile per il file dati (es. `~/.local/share/cbank/`)
-- [ ] Esportazione in CSV
-- [ ] Test automatici
+- [ ] Transaction history (`--history`)
+- [ ] Duplicate-name check and maximum wallet limit check
+- [ ] Amounts in cents (integers) instead of `float`
+- [ ] Configurable data file path (e.g. `~/.local/share/cbank/`)
+- [ ] CSV export
+- [ ] Automated tests
 
-## 🤝 Contribuire
+## 🤝 Contributing
 
-Idee, segnalazioni e pull request sono benvenute!
+Ideas, bug reports and pull requests are welcome!
 
-1. Fai un fork del repository
-2. Crea un branch per la tua modifica (`git checkout -b feature/mia-funzionalita`)
-3. Fai commit (`git commit -m "Aggiunge la mia funzionalità"`)
-4. Fai push (`git push origin feature/mia-funzionalita`)
-5. Apri una Pull Request
+1. Fork the repository
+2. Create a branch for your change (`git checkout -b feature/my-feature`)
+3. Commit your changes (`git commit -m "Add my feature"`)
+4. Push to the branch (`git push origin feature/my-feature`)
+5. Open a Pull Request
 
-## 👤 Autore
+## 👤 Author
 
-Realizzato da [ELIA-2007](https://github.com/ELIA-2007).
+Created by [ELIA-2007](https://github.com/ELIA-2007).
