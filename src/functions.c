@@ -15,9 +15,9 @@ void help()
   printf("-b, --balance <account>                              show current balance of a wallet (default all)\n");
   printf("-H, --history                                        show transaction history\n");
   printf("-s, --spent <account>                                remove money from a wallet\n");
-  printf("-e, --earned <account>                               add money to a wallet\n");
-  printf("-a, --add <account name> <amount>                    create a new wallet and specify starting amount (default 0)\n");
-  printf("-r, --remove <account>                               remove an existing wallet (WARNING removes all the money in it)\n");
+  printf("-e, --earned <account>                               add money to wallet\n");
+  printf("-n, --newaccount <account> <amount>                  create a new wallet and specify starting amount (default 0)\n");
+  printf("-d, --delete <account>                               delete an existing wallet (WARNING removes all the money in it)\n");
   printf("-t, --transfer <amount> <from account> <to account>  transfer a money from a wallet to another\n");
 }
 
@@ -50,9 +50,11 @@ void handleError(Error error)
 {
   switch (error)
   {
+    case FILE_LOAD_FAIL:
+      printf("ERROR: Failed to load data file\n");
+      break;
     case UNKNOWN_ERROR:
       printf("An unknown error occurred\n");
-      printf("Code exited with code 1\n");
       break;
     case TOO_MANY_ARGS:
       printf("ERROR: Too many args were given\n");
@@ -68,41 +70,63 @@ void handleError(Error error)
       break;
   }
 }
-
-void readAccounts()
+static void saveData()
 {
-  FILE *dataFile = fopen("data.bin", "rb");
-  if (dataFile != NULL)
+  FILE *dataFile = fopen("data.bin", "wb");
+  if (dataFile == NULL)
   {
-    fread(&accountNum, sizeof(accountNum), 1, dataFile);
-    fread(&accounts, sizeof(Account), accountNum, dataFile);
+    handleError(FILE_LOAD_FAIL);
+    return;
   }
-  else
-  {
-    printf("couldn't read file");
-  }
+  fwrite(&accountNum, sizeof(accountNum), 1, dataFile);
+  fwrite(&accounts, sizeof(Account), accountNum, dataFile);
   fclose(dataFile);
 }
 
-void addAccount(char* name, long long amount)
+static void readAccounts()
 {
-  amount = amount * 100;
+  FILE *dataFile = fopen("data.bin", "rb");
+  if (dataFile == NULL)
+  {
+    handleError(FILE_LOAD_FAIL);
+    return;
+  }
 
+  fread(&accountNum, sizeof(accountNum), 1, dataFile);
+  fread(&accounts, sizeof(Account), accountNum, dataFile);
+  
+  fclose(dataFile);
+}
+
+void addAccount(char* name, float amount)
+{
   readAccounts();
-
-  FILE *dataFile = fopen("data.bin", "wb");
-
   Account new_acc;
   strcpy(new_acc.name, name);
   new_acc.balance = amount;
-
   accounts[accountNum] = new_acc;
-  accountNum ++;
+  accountNum++;
+  saveData();
+}
 
-  fwrite(&accountNum, sizeof(accountNum), 1, dataFile);
-  fwrite(&accounts, sizeof(Account), accountNum, dataFile);
-
-  fclose(dataFile);
+void rmAccount(char* name)
+{
+  int index = 6767;
+  readAccounts();
+  for (int i=0;i<accountNum;i++)
+  {
+    if (strcmp(accounts[i].name, name))
+    {
+      index = i;
+    }  
+  }
+  if (index == 6767) {printf("Account non trovato\n");return;}
+  for (int i=index+1;i<accountNum-1;i++)
+  {
+    accounts[i] = accounts[i+1];
+  }
+  accountNum -= 1;
+  saveData();
 }
 
 void listAccounts()
@@ -110,4 +134,27 @@ void listAccounts()
   readAccounts();
   for (int i = 0; i < accountNum; i++)
     printf("%s\n", accounts[i].name);
+}
+
+void balance(char* name)
+{
+  readAccounts();
+  if (!strcmp(name, ""))
+  {
+  float tot = 0.0f;
+  for (int i = 0; i < accountNum; i++)
+  {
+    printf("%s: %.2f€\n", accounts[i].name, accounts[i].balance);
+    tot += accounts[i].balance;
+  }
+    printf("TOT: %.2f€\n", tot);
+  } else {
+    for (int i = 0; i < accountNum; i++)
+    {
+      if (!strcmp(name, accounts[i].name)) {
+        printf("%s: %.2f€\n", accounts[i].name, accounts[i].balance);
+        break;
+      }
+    }
+  }
 }

@@ -14,12 +14,13 @@ void handleArgs(int argc, char* argv[])
     {"history", optional_argument, NULL, 'H'},
     {"spent", required_argument, NULL, 's'},
     {"earned", required_argument, NULL, 'e'},
-    {"add", required_argument, NULL, 'a'},
-    {"remove", required_argument, NULL, 'r'},
+    {"newaccount", required_argument, NULL, 'n'},
+    {"delete", required_argument, NULL, 'd'},
+    {"transfer", required_argument, NULL, 't'},
     {0, 0, 0, 0}
   };
   
-  while ((opt = getopt_long(argc, argv, "hlb::H::s:e:a:r:", long_options, &option_index)) != -1)
+  while ((opt = getopt_long(argc, argv, "hlb::H::s:e:n:d:t:", long_options, &option_index)) != -1)
   {
     switch (opt)
     {
@@ -32,6 +33,13 @@ void handleArgs(int argc, char* argv[])
         break;
       
       case 'b':
+        char* accountName = "";
+        if (optind < argc && argv[optind][0] != '-')
+        {
+          accountName = argv[optind];
+          optind++;
+        }
+        balance(accountName);
         break;
 
       case 'H':
@@ -43,7 +51,7 @@ void handleArgs(int argc, char* argv[])
       case 'e':
         break;
 
-      case 'a':
+      case 'n':
         {
           int amount = 0;
           if (optind < argc && argv[optind][0] != '-')
@@ -61,12 +69,14 @@ void handleArgs(int argc, char* argv[])
           break;
         }
 
-      case 'r':
+      case 'd':
         break;
-
+      
+      case 't':
+        break;
       
       default:
-        
+        break;
     }
 
   }

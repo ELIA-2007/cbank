@@ -7,12 +7,13 @@
 typedef struct
 {
   char name[MAX_NAME_LEN];
-  long long balance;
+  float balance;
 
 } Account;
 
 typedef enum
 {
+  FILE_LOAD_FAIL,
   UNKNOWN_ERROR,
   TOO_MANY_ARGS,
   TOO_FEW_ARGS,
@@ -20,9 +21,9 @@ typedef enum
 } Error;
 
 void initData();
-void readAccounts();
 void listAccounts();
 void help();
 void handleError(Error error);
-void addAccount(char* name, long long amount);
+void addAccount(char* name, float amount);
 void rmAccount(char* name);
+void balance(char* name);
