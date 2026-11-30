@@ -8,7 +8,6 @@ typedef struct
 {
   char name[MAX_NAME_LEN];
   float balance;
-
 } Account;
 
 typedef enum
@@ -17,7 +16,8 @@ typedef enum
   UNKNOWN_ERROR,
   TOO_MANY_ARGS,
   TOO_FEW_ARGS,
-  UNKNOWN_ARGS
+  UNKNOWN_ARGS,
+  NO_FOUNDS
 } Error;
 
 void initData();
@@ -27,3 +27,6 @@ void handleError(Error error);
 void addAccount(char* name, float amount);
 void rmAccount(char* name);
 void balance(char* name);
+void earn(char* name, float amount);
+void spend(char* name, float amount);
+void transfer(char* nameFrom, char* nameTo, float amount);

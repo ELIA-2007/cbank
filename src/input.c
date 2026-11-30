@@ -46,18 +46,40 @@ void handleArgs(int argc, char* argv[])
         break;
 
       case 's':
-        break;
-
       case 'e':
+        char *accountS = optarg;
+        if (optind >= argc || argv[optind][0] == '-')
+        {
+          handleError(TOO_FEW_ARGS);
+          break;
+        }
+        char *endptr = NULL;
+        float amountS = strtof(argv[optind], &endptr);
+        optind++;
+        if (*endptr != '\0' || amountS <= 0.0f)
+        {
+          handleError(UNKNOWN_ARGS);
+          break;
+        }
+        if (opt == 's')
+          spend(accountS, amountS);
+        else
+          earn(accountS, amountS);
         break;
 
       case 'n':
         {
-          int amount = 0;
+          float amountN = 0.0f;
           if (optind < argc && argv[optind][0] != '-')
           {
-            amount = atoi(argv[optind]); 
+            char* endptrN = NULL;
+            amountN = strtof(argv[optind], &endptrN);
             optind++;
+            if (*endptrN != '\0' || amountN < 0.0f)
+            {
+              handleError(UNKNOWN_ARGS);
+              break;
+            }
             if (optind < argc && argv[optind][0] != '-')
             {
               handleError(TOO_MANY_ARGS);
@@ -65,14 +87,45 @@ void handleArgs(int argc, char* argv[])
             }
           }
 
-          addAccount(optarg, amount);
+          addAccount(optarg, amountN);
           break;
         }
 
       case 'd':
+        char* accountD = optarg;
+        if (optind < argc && argv[optind][0] != '-')
+        {
+          handleError(TOO_MANY_ARGS);
+          break;
+        }
+        rmAccount(accountD);
         break;
       
       case 't':
+        char* accountFrom = optarg;
+
+        if (optind >= argc || argv[optind][0] == '-')
+        {
+          handleError(TOO_FEW_ARGS);
+          break;
+        }
+        char* accountTo = argv[optind];
+        optind++;
+
+        if (optind >= argc || argv[optind][0] == '-')
+        {
+          handleError(TOO_FEW_ARGS);
+          break;
+        }
+        char* endptrT = NULL;
+        float amountT = strtof(argv[optind], &endptrT);
+        optind++;
+        if (*endptrT != '\0' || amountT <= 0.0f)
+        {
+          handleError(UNKNOWN_ARGS);
+          break;
+        }
+        transfer(accountFrom, accountTo, amountT);
         break;
       
       default:
