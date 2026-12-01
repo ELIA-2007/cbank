@@ -1,8 +1,16 @@
 #pragma once
 #include <stdio.h>
-
+#define RED    "\033[31m"
+#define GREEN  "\033[32m"
+#define ORANGE "\033[33m"
+#define CYAN   "\033[36m"
+#define MAGENTA "\033[35m"
+#define RESET_COLOR  "\033[0m"
 #define MAX_ACCCOUNTS 40
 #define MAX_NAME_LEN 40
+#define MAX_TRANS_DESCRIPTION 1024
+
+typedef char Description[MAX_TRANS_DESCRIPTION];
 
 typedef struct
 {
